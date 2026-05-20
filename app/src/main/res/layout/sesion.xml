@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".MainActivity"
+    tools:context=".SesionActivity"
     android:background="#3F51B5">
 
     <ImageView
@@ -43,27 +43,6 @@
         app:layout_constraintTop_toTopOf="parent"
         app:srcCompat="@drawable/comp" />
 
-
-    <EditText
-        android:id="@+id/editTexLoginUsuario"
-        android:layout_width="257dp"
-        android:layout_height="49dp"
-        android:layout_marginStart="25dp"
-        android:layout_marginTop="452dp"
-        android:layout_marginEnd="25dp"
-        android:background="@drawable/bg_input_white"
-        android:drawableStart="@drawable/user"
-        android:ems="10"
-        android:hint="Usuario"
-        android:inputType="text"
-        android:textColor="#020000"
-        android:textSize="15sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.442"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/textViewLoginSub"
-        app:layout_constraintTop_toTopOf="parent" />
-
     <EditText
         android:id="@+id/editTextLoginUsuario"
         android:layout_width="257dp"
@@ -74,7 +53,7 @@
         android:background="@drawable/bg_input_white"
         android:drawableStart="@drawable/user"
         android:ems="10"
-        android:hint="Usuario"
+        android:hint="Matricula"
         android:inputType="text"
         android:textColor="#020000"
         android:textSize="15sp"
@@ -124,18 +103,20 @@
         android:id="@+id/textViewIrRegistro"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="16dp"
         android:clickable="true"
         android:focusable="true"
-        android:padding="8dp"
+        android:minHeight="48dp"
+        android:paddingStart="12dp"
+        android:paddingTop="12dp"
+        android:paddingEnd="12dp"
+        android:paddingBottom="12dp"
         android:text="¿No tienes cuenta? Regístrate"
-        android:textColor="@color/white"
+        android:textColor="#3F51B5"
         android:textSize="14sp"
+        android:textStyle="bold"
         app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.712"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/buttonIniciarSesion" />
-
     <Button
         android:id="@+id/buttonIniciarSesion"
         android:layout_width="wrap_content"

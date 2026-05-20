@@ -12,10 +12,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.GEXAM">
         <activity
-            android:name=".MainActivity2"
+            android:name=".RegistroActivity"
             android:exported="false" />
         <activity
-            android:name=".MainActivity"
+            android:name=".SesionActivity"
             android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -23,6 +23,12 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+        <activity
+            android:name=".InicioActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ExamenActivity"
+            android:exported="false" />
     </application>
 
 </manifest>

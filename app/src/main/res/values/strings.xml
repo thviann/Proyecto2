@@ -1,3 +1,27 @@
 <resources>
     <string name="app_name">GEXAM</string>
+    <string name="materias_titulo">Materias</string>
+    <string name="materias_hint">Nombre de la materia</string>
+    <string name="materias_agregar">Agregar</string>
+    <string name="materias_vacia">Agrega una materia para comenzar</string>
+    <string name="materias_eliminada">Materia eliminada</string>
+    <string name="materias_duplicada">Esa materia ya existe</string>
+    <string name="materias_tap_subtitulo">Toca para generar examen</string>
+    <string name="content_desc_eliminar_materia">Eliminar materia</string>
+    <string name="examen_titulo">Examen</string>
+    <string name="examen_materia">Materia seleccionada</string>
+    <string name="examen_cantidad">¿Cuántas preguntas deseas responder?</string>
+    <string name="examen_comenzar">Comenzar examen</string>
+    <string name="examen_pregunta">Pregunta %1$d de %2$d</string>
+    <string name="examen_anterior">Anterior</string>
+    <string name="examen_siguiente">Siguiente</string>
+    <string name="examen_finalizar">Finalizar</string>
+    <string name="examen_selecciona">Selecciona una respuesta</string>
+    <string name="examen_resultado">Resultado del examen</string>
+    <string name="examen_calificacion">Tu calificación</string>
+    <string name="examen_aciertos">%1$d de %2$d correctas</string>
+    <string name="examen_porcentaje">%1$d%%</string>
+    <string name="examen_reintentar">Reintentar</string>
+    <string name="examen_volver_inicio">Volver al inicio</string>
+    <string name="examen_sin_preguntas">No hay suficientes preguntas para esta materia</string>
 </resources>

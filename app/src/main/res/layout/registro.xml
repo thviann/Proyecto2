@@ -13,20 +13,20 @@
         android:layout_height="wrap_content"
         android:minHeight="720dp"
         android:paddingBottom="24dp"
-        tools:context=".MainActivity">
+        tools:context=".SesionActivity">
 
         <View
             android:id="@+id/view1"
             android:layout_width="439dp"
             android:layout_height="431dp"
-            android:layout_marginBottom="48dp"
+            android:layout_marginBottom="32dp"
             android:background="#C7FFFFFF"
             android:backgroundTint="#CEE5EB"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.857"
+            app:layout_constraintHorizontal_bias="0.178"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="@+id/imageView1"
+
             app:layout_constraintVertical_bias="0.976" />
 
         <ImageView
@@ -99,7 +99,7 @@
             android:layout_marginEnd="28dp"
             android:background="@drawable/bg_input_white"
             android:drawableStart="@drawable/user"
-            android:hint="Usuario"
+            android:hint="Matri"
             android:inputType="text"
             android:paddingStart="8dp"
             android:paddingEnd="8dp"
@@ -178,10 +178,10 @@
         <ImageView
             android:id="@+id/imageView"
             android:layout_width="418dp"
-            android:layout_height="162dp"
-            android:layout_marginTop="624dp"
+            android:layout_height="82dp"
+            android:layout_marginTop="716dp"
             app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintHorizontal_bias="0.571"
+            app:layout_constraintHorizontal_bias="0.857"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent"
             app:srcCompat="@drawable/arc_3" />
