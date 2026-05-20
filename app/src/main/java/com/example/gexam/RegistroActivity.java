@@ -2,119 +2,80 @@ package com.example.gexam;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.TextView;
 import android.widget.Toast;
-
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+import java.util.HashMap;
+import java.util.Map;
 
 public class RegistroActivity extends AppCompatActivity {
-
-    EditText txtNombre;
-    EditText txtMatricula;
-    EditText txtPassword;
-    EditText txtConfirmar;
-
-    Button btnRegistrar;
-
-    TextView txtIrLogin;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.registro);
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
-            return insets;
-        });
+        EditText etNombre = findViewById(R.id.editTextNombre);
+        EditText etMatricula = findViewById(R.id.editTextUsuario);
+        EditText etPassword = findViewById(R.id.editTextPassword);
+        Button btnRegistrar = findViewById(R.id.button);
 
-        txtNombre = findViewById(R.id.editTextNombre);
-        txtMatricula = findViewById(R.id.editTextUsuario);
-        txtPassword = findViewById(R.id.editTextPassword);
-        txtConfirmar = findViewById(R.id.editTextConfirmarPassword);
+        btnRegistrar.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                String nombre = etNombre.getText().toString();
+                String matricula = etMatricula.getText().toString();
+                String password = etPassword.getText().toString();
 
-        btnRegistrar = findViewById(R.id.button);
-
-        txtIrLogin = findViewById(R.id.textViewIrLogin);
-
-        // BOTÓN REGISTRAR
-        btnRegistrar.setOnClickListener(v -> {
-
-            String nombre = txtNombre.getText().toString().trim();
-            String matricula = txtMatricula.getText().toString().trim();
-            String password = txtPassword.getText().toString().trim();
-            String confirmar = txtConfirmar.getText().toString().trim();
-
-            // VALIDACIONES
-            if(nombre.isEmpty() ||
-                    matricula.isEmpty() ||
-                    password.isEmpty() ||
-                    confirmar.isEmpty())
-            {
-                Toast.makeText(
-                        RegistroActivity.this,
-                        "Completa todos los campos",
-                        Toast.LENGTH_SHORT
-                ).show();
-
-                return;
+                if (!nombre.isEmpty() && !matricula.isEmpty() && !password.isEmpty()) {
+                    ejecutarServicio(matricula, nombre, password);
+                } else {
+                    Toast.makeText(RegistroActivity.this, "Por favor, llena todos los campos", Toast.LENGTH_SHORT).show();
+                }
             }
+        });
+    }
 
-            if(!password.equals(confirmar))
-            {
-                Toast.makeText(
-                        RegistroActivity.this,
-                        "Las contraseñas no coinciden",
-                        Toast.LENGTH_SHORT
-                ).show();
+    private void ejecutarServicio(final String matricula, final String nombre, final String password) {
+        String url = "http://10.0.2.2/gexam/registro.php";
 
-                txtPassword.setText("");
-                txtConfirmar.setText("");
-                txtPassword.requestFocus();
+        StringRequest stringRequest = new StringRequest(Request.Method.POST, url,
+                new Response.Listener<String>() {
+                    @Override
+                    public void onResponse(String response) {
+                        Toast.makeText(RegistroActivity.this, response, Toast.LENGTH_LONG).show();
 
-                return;
+                        // REGRESA A LA NUEVA PANTALLA DE SESIÓN DE VIANNEY
+                        Intent intent = new Intent(RegistroActivity.this, SesionActivity.class);
+                        startActivity(intent);
+                        finish();
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Toast.makeText(RegistroActivity.this, "Error: " + error.getMessage(), Toast.LENGTH_LONG).show();
+                    }
+                }) {
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> parametros = new HashMap<>();
+                parametros.put("matricula", matricula);
+                parametros.put("nombre", nombre);
+                parametros.put("password", password);
+                return parametros;
             }
+        };
 
-            Toast.makeText(
-                    RegistroActivity.this,
-                    "Registro exitoso",
-                    Toast.LENGTH_SHORT
-            ).show();
-
-            // LIMPIAR CAMPOS
-            txtNombre.setText("");
-            txtMatricula.setText("");
-            txtPassword.setText("");
-            txtConfirmar.setText("");
-
-            // IR A InicioActivity
-            Intent i = new Intent(
-                    RegistroActivity.this,
-                    InicioActivity.class
-            );
-
-            startActivity(i);
-            finish();
-        });
-
-        // IR A LOGIN
-        txtIrLogin.setOnClickListener(v -> {
-
-            Intent i = new Intent(
-                    RegistroActivity.this,
-                    SesionActivity.class
-            );
-
-            startActivity(i);
-            finish();
-        });
+        RequestQueue requestQueue = Volley.newRequestQueue(this);
+        requestQueue.add(stringRequest);
     }
 }

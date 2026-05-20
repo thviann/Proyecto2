@@ -7,102 +7,86 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.TextView;
 import android.widget.Toast;
-
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
+import com.android.volley.Request;
+import com.android.volley.RequestQueue;
+import com.android.volley.Response;
+import com.android.volley.VolleyError;
+import com.android.volley.toolbox.StringRequest;
+import com.android.volley.toolbox.Volley;
+import java.util.HashMap;
+import java.util.Map;
 
 public class SesionActivity extends AppCompatActivity {
-
-    EditText txtNom;
-    EditText txtPass;
-
-    Button btn1;
-
-    TextView irRegistro;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-
-        EdgeToEdge.enable(this);
         setContentView(R.layout.sesion);
 
-        ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
-            Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top,
-                    systemBars.right, systemBars.bottom);
-            return insets;
-        });
+        EditText txtNom = findViewById(R.id.editTextLoginUsuario);
+        EditText txtPass = findViewById(R.id.editTextLoginPassword);
+        Button btn1 = findViewById(R.id.buttonIniciarSesion);
+        TextView txtRegistro = findViewById(R.id.textViewIrRegistro);
 
-        // REFERENCIAS
-        txtNom = findViewById(R.id.editTextLoginUsuario);
-        txtPass = findViewById(R.id.editTextLoginPassword);
-
-        btn1 = findViewById(R.id.buttonIniciarSesion);
-
-        irRegistro = findViewById(R.id.textViewIrRegistro);
-
-        // BOTON INICIAR SESION
         btn1.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
+                String matricula = txtNom.getText().toString();
+                String password = txtPass.getText().toString();
 
-                String user = txtNom.getText().toString().trim();
-                String pass = txtPass.getText().toString().trim();
-
-                // VALIDAR CAMPOS VACIOS
-                if(user.isEmpty() || pass.isEmpty())
-                {
-                    Toast.makeText(SesionActivity.this,
-                            "Completa todos los campos",
-                            Toast.LENGTH_SHORT).show();
-
-                    return;
-                }
-
-                // LOGIN DE PRUEBA
-                if(user.equals("root") && pass.equals("toor"))
-                {
-                    Intent i = new Intent(
-                            SesionActivity.this,
-                            InicioActivity.class
-                    );
-
-                    startActivity(i);
-
-                    txtNom.setText("");
-                    txtPass.setText("");
-
-                    finish();
-                }
-                else
-                {
-                    txtPass.setText("");
-
-                    txtPass.requestFocus();
-
-                    Toast.makeText(SesionActivity.this,
-                            "Usuario o contraseña incorrectos",
-                            Toast.LENGTH_SHORT).show();
+                if (!matricula.isEmpty() && !password.isEmpty()) {
+                    validarLogin(matricula, password);
+                } else {
+                    Toast.makeText(SesionActivity.this, "Por favor, llena los campos", Toast.LENGTH_SHORT).show();
                 }
             }
         });
 
-        // IR A REGISTRO
-        irRegistro.setOnClickListener(new View.OnClickListener() {
+        txtRegistro.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-
-                Intent i = new Intent(
-                        SesionActivity.this,
-                        RegistroActivity.class
-                );
-
-                startActivity(i);
+                Intent intent = new Intent(SesionActivity.this, RegistroActivity.class);
+                startActivity(intent);
             }
         });
+    }
+
+    private void validarLogin(final String matricula, final String password) {
+        String url = "http://10.0.2.2/gexam/login.php";
+
+        StringRequest stringRequest = new StringRequest(Request.Method.POST, url,
+                new Response.Listener<String>() {
+                    @Override
+                    public void onResponse(String response) {
+                        if(response.trim().equals("Login exitoso")) {
+                            Toast.makeText(SesionActivity.this, "¡Bienvenido a GEXAM!", Toast.LENGTH_SHORT).show();
+
+                            // AHORA SALTAMOS A LA PANTALLA 'InicioActivity' DE VIANNEY
+                            Intent intent = new Intent(SesionActivity.this, InicioActivity.class);
+                            startActivity(intent);
+                            finish();
+                        } else {
+                            Toast.makeText(SesionActivity.this, "Matrícula o contraseña incorrecta", Toast.LENGTH_SHORT).show();
+                        }
+                    }
+                },
+                new Response.ErrorListener() {
+                    @Override
+                    public void onErrorResponse(VolleyError error) {
+                        Toast.makeText(SesionActivity.this, "Error de conexión: " + error.getMessage(), Toast.LENGTH_LONG).show();
+                    }
+                }) {
+            @Override
+            protected Map<String, String> getParams() {
+                Map<String, String> parametros = new HashMap<>();
+                parametros.put("matricula", matricula);
+                parametros.put("password", password);
+                return parametros;
+            }
+        };
+
+        RequestQueue requestQueue = Volley.newRequestQueue(this);
+        requestQueue.add(stringRequest);
     }
 }
